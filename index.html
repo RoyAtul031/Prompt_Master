@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Master — Master Prompt Generator</title>
+  <meta name="description" content="Transform raw prompts into production-grade, three-stage master prompts for any AI system. Plan, Build, and Optimize with precision.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- jsPDF for PDF export -->
+  <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+
+  <!-- App -->
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- ====== Animated Background ====== -->
+  <div class="bg-animation">
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+  </div>
+
+  <!-- ====== LOGIN PAGE ====== -->
+  <div id="login-page">
+    <div class="login-card">
+      <!-- Logo -->
+      <div class="login-card__logo">
+        <div class="login-card__logo-icon">⚡</div>
+        <div class="login-card__title">Prompt Master</div>
+      </div>
+
+      <p class="login-card__subtitle" id="auth-subtitle">Sign in to your Prompt Master account</p>
+
+      <form id="auth-form" autocomplete="off">
+        <!-- Name (signup only) -->
+        <div class="form-group hidden" id="name-group">
+          <label for="name-input">Full Name</label>
+          <input type="text" class="form-input" id="name-input" placeholder="John Doe" autocomplete="name">
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email-input">Email</label>
+          <input type="email" class="form-input" id="email-input" placeholder="you@example.com" autocomplete="email">
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+          <label for="password-input">Password</label>
+          <input type="password" class="form-input" id="password-input" placeholder="••••••••" autocomplete="current-password">
+        </div>
+
+        <!-- Error -->
+        <div class="form-error" id="auth-error"></div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn--primary" id="auth-submit">
+          <span id="auth-title">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Toggle -->
+      <div class="login-footer">
+        <button class="btn btn--ghost" id="auth-toggle">
+          Don't have an account? <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== CHAT PAGE ====== -->
+  <div id="chat-page" class="hidden">
+
+    <!-- Top Bar -->
+    <nav class="topbar">
+      <div class="topbar__brand">
+        <div class="topbar__icon">⚡</div>
+        <div class="topbar__name">Prompt Master</div>
+      </div>
+      <div class="topbar__actions">
+        <button class="topbar__btn" id="new-chat-btn">
+          ✨ New
+        </button>
+        <button class="topbar__btn" id="api-key-btn">
+          🔑 API Key
+        </button>
+        <button class="topbar__btn" id="logout-btn">
+          🚪 Logout
+        </button>
+      </div>
+    </nav>
+
+    <!-- Chat Area -->
+    <div class="chat-area" id="chat-area">
+
+      <!-- Welcome Screen -->
+      <div class="welcome" id="welcome-screen">
+        <div class="welcome__icon">⚡</div>
+        <h1 class="welcome__title">Master Prompt Generator</h1>
+        <p class="welcome__desc">
+          Paste any raw idea, requirement, or brain dump — and I'll transform it into three production-grade prompts: 
+          <strong>Plan → Build → Optimize</strong>
+        </p>
+        <div class="welcome__hints">
+          <button class="welcome__hint">Build a SaaS dashboard with auth</button>
+          <button class="welcome__hint">Create a mobile fitness app</button>
+          <button class="welcome__hint">Design an AI chatbot for customer support</button>
+          <button class="welcome__hint">Build a REST API for e-commerce</button>
+          <button class="welcome__hint">Create a portfolio website</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <div class="input-field-wrapper">
+          <textarea 
+            class="input-field" 
+            id="prompt-input" 
+            placeholder="Paste your raw prompt, idea, or requirement here..."
+            rows="1"
+          ></textarea>
+        </div>
+        <button class="send-btn" id="send-btn" title="Generate Master Prompt">
+          ➤
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
